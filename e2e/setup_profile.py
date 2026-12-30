@@ -9,4 +9,5 @@ manager.setupMeta()
 manager.meta["defaultLang"] = "en_US"
 manager.meta["firstRun"] = False
 manager.create("test")
+manager.load("test")
 manager.save()
