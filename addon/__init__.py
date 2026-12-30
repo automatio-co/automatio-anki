@@ -97,7 +97,7 @@ def run(browser):
         else:
             tooltip("Done. Check what was written: an AI can be wrong.", parent=browser)
 
-    CollectionOp(parent=browser, op=op).success(done).with_progress("Automatio is working...").run_in_background()
+    CollectionOp(parent=browser, op=op).success(done).run_in_background()
 
 
 def add_menu(browser):
