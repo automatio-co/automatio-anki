@@ -5,7 +5,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 base=$(mktemp -d)
 out=${1:-$root/e2e-out}
 mkdir -p "$out" "$base/addons21/automatio" "$base/addons21/zz_driver"
-cp "$root"/addon/* "$base/addons21/automatio/"
+cp "$root"/addon/*.py "$root"/addon/*.json "$root"/addon/config.md "$base/addons21/automatio/"
 cp "$root/e2e/driver/__init__.py" "$base/addons21/zz_driver/"
 python3 "$root/e2e/setup_profile.py" "$base"
 python3 "$root/e2e/fake_api.py" &
