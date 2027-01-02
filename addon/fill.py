@@ -8,6 +8,16 @@ import re
 MODES = ("task", "search", "read")
 
 
+# An agent can begin with a remark about its work. This line separates that from the text for the field.
+LINE = re.compile(r"^[ \t*`]*={3,}[ \t]*TEXT[ \t]*={3,}[ \t*`]*\r?$", re.M | re.I)
+
+
+def text_only(answer: str) -> str:
+    """The text without a remark before it. An answer without the line counts as a whole."""
+    before, *after = LINE.split(answer, maxsplit=1)
+    return "".join(after).strip() or before.strip()
+
+
 def plain(value: str) -> str:
     """The text of a field, without its HTML."""
     text = re.sub(r"(?i)<br\s*/?>|</(div|p|li)>", "\n", value or "")
@@ -50,5 +60,6 @@ def fill(client, mode: str, template: str, fields: dict[str, str], cancelled=lam
             for r in results
             if r.get("url", "").startswith(("http://", "https://"))
         )
-    goal = text + "\n\nAnswer with the text for one flashcard field only: short, plain text, no heading."
-    return to_html(client.run_task(goal, cancelled=cancelled))
+    goal = text + "\n\nAnswer with the text for one flashcard field only: short, plain text, no heading. "
+    goal += "Write a line that holds only === TEXT === directly before that text. What stands above the line is not used."
+    return to_html(text_only(client.run_task(goal, cancelled=cancelled)))

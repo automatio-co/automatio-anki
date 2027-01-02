@@ -38,6 +38,11 @@ class FillTest(unittest.TestCase):
         self.assertTrue(seen[0][1]["idempotencyKey"].startswith("anki-"))
         self.assertEqual(seen[0][2]["Authorization"], "Bearer k")
 
+    def test_a_remark_before_the_text_stays_out_of_the_field(self):
+        answers = [{"jobId": "j1"}, {"status": "completed", "result": "I have the facts. Here is the text:\n\n=== TEXT ===\n\na dog\n"}]
+        client = Client("k", opener=opener(answers, []), sleep=lambda _: None)
+        self.assertEqual(fill(client, "task", "chien", {}), "a dog")
+
     def test_search_makes_links_and_drops_other_schemes(self):
         answers = [{"success": True, "data": {"results": [
             {"url": "https://a.example/", "title": "A<", "description": "d"},
